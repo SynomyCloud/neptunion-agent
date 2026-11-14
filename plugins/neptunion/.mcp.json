@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "neptunion": {
+      "type": "http",
+      "url": "http://127.0.0.1:${NEPTUNION_PORT:-51741}/mcp"
+    }
+  }
+}

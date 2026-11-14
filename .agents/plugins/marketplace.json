@@ -1,0 +1,13 @@
+{
+  "name": "neptunion",
+  "owner": { "name": "Neptunion" },
+  "plugins": [
+    {
+      "name": "neptunion",
+      "source": { "source": "local", "path": "./plugins/neptunion" },
+      "description": "Read, search and write your Neptunion notes, databases, LaTeX and HTML pages, and summarise your meetings.",
+      "category": "productivity",
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_USE" }
+    }
+  ]
+}

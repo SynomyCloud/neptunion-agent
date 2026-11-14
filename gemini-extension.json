@@ -1,0 +1,11 @@
+{
+  "name": "neptunion",
+  "version": "1.1.0",
+  "description": "Your Neptunion notes, for Gemini: pages, databases, LaTeX and HTML pages and meetings in the Neptunion app on this computer.",
+  "mcpServers": {
+    "neptunion": {
+      "httpUrl": "http://127.0.0.1:51741/mcp"
+    }
+  },
+  "contextFileName": "plugins/neptunion/skills/neptunion/SKILL.md"
+}

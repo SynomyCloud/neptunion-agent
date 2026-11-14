@@ -1,0 +1,9 @@
+{
+  "name": "neptunion",
+  "version": "1.1.0",
+  "description": "Your Neptunion notes, for your agent: read, search and write pages, fill databases, write LaTeX and HTML pages, and summarise meetings — in the Neptunion app on this computer.",
+  "author": { "name": "Neptunion" },
+  "homepage": "https://synomy-cloud.web.app/neptunion",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
