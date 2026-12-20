@@ -1,0 +1,19 @@
+{
+  "name": "neptunion",
+  "displayName": "Neptunion",
+  "version": "2.0.0",
+  "description": "Connect your AI agent to the unified Neptunion app (Notes, Meet, Voice, and Code): read and write notes/databases/LaTeX, fetch recent Voice meetings and save summaries, start or join Meet calls, work in Code, and remotely control enabled apps with strict local privacy permissions.",
+  "author": {
+    "name": "Neptunion",
+    "url": "https://neptunion.net"
+  },
+  "homepage": "https://neptunion.net/neptunion/agents",
+  "repository": "https://github.com/SynomyCloud/neptunion-agent",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Fetch my recent meetings from Voice and summarise any that have no summary yet",
+    "Start a Meet room called Design Review and share the invite link",
+    "Check live Neptunion status across Notes, Meet, Voice, and Code",
+    "Open my active codebase in Neptunion Code and inspect git status"
+  ]
+}

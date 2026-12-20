@@ -1,0 +1,22 @@
+# Neptunion Plugin for Antigravity, Claude Code, Codex & Gemini CLI
+
+Connects your AI agent directly to the unified **Neptunion** app (Notes, Meet, Voice, and Code) running on your computer (`http://127.0.0.1:51741/mcp`). Nothing goes through a cloud server.
+
+## What's included
+
+- **MCP server (`neptunion`):** Streamable HTTP endpoint at `http://127.0.0.1:51741/mcp` (`mcp_config.json` for Antigravity, `.mcp.json` for Claude Code and Codex, `gemini-extension.json` for Gemini CLI).
+- **Dynamic Suite tools:** Tools update automatically based on which Suite apps you enable (**Notes**, **Meet**, **Voice**, **Code**) and which permissions you grant (app scope, Notes space reach, read/edit/full access, plus opt-in switches for **Control apps & calls**, **Microphone, camera & recording**, and **Read dictation history**).
+- **Skills:**
+  - `neptunion`: Full guide across Notes, Meet, Voice, Code, Suite controls, and privacy rules.
+  - `summarize-meetings`: Fetch recent Voice and Notes meetings without a summary and save timestamped summaries.
+  - `meet-and-control`: Start or schedule meetings, call friends, check live status, and open apps safely.
+- **Commands (Claude Code):** `/neptunion:summarize-meetings`, `/neptunion:start-meeting`.
+
+## Setup in Antigravity
+
+1. Open **Neptunion** on this computer.
+2. Create an API key in Neptunion's **Settings → API** (choose apps, spaces, access level, and any opt-in remote-control/media/dictation toggles).
+3. Install this plugin into `~/.gemini/config/plugins/neptunion/` (or run `install.sh` from `SynomyCloud/neptunion-agent`).
+4. Open **Customizations → Installed → Neptunion** in Antigravity and paste your `neptunion_…` key into **Neptunion API Key**.
+
+If you changed Neptunion's API port in **Settings → API**, update `51741` in `mcp_config.json` (or pass `NEPTUNION_PORT`).

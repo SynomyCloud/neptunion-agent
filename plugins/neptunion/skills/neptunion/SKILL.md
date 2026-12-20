@@ -1,144 +1,111 @@
 ---
 name: neptunion
-description: Work in the person's Neptunion notes — read, search, write and organise pages, fill databases, write LaTeX and HTML projects, and summarise meetings — through the Neptunion app running on this computer. Use when the person mentions Neptunion, their notes, a page or space in Neptunion, a meeting or its transcript, asks for meeting summaries, or asks you to write something into their notes.
-compatibility: Needs the Neptunion app running on this computer (macOS, Windows or Linux), with its local API at http://127.0.0.1:51741.
+description: Work across the unified Neptunion app (Notes, Meet, Voice, and Code) on this computer — read/search/write notes, databases, LaTeX and HTML pages; fetch recent Voice and Notes meetings and save timestamped summaries; inspect dictation history; start, schedule, join, or RSVP to Meet rooms and call friends; work in Code codebases and P2P VCS mesh; and remotely open apps/spaces/settings with strict local privacy permissions. Use whenever the person mentions Neptunion, their notes, spaces, meetings, transcripts, Voice recordings, Meet calls, Code repos, or asks to open/control Neptunion.
+compatibility: Needs Neptunion running on this computer (macOS, Windows, or Linux), with its local MCP server at http://127.0.0.1:51741/mcp (override port with NEPTUNION_PORT).
 metadata:
-  version: "1.1.0"
-  homepage: https://synomy-cloud.web.app/neptunion
+  version: "2.0.0"
+  homepage: https://neptunion.net/neptunion/agents
 ---
 
 # Neptunion
 
-Neptunion is a notes app that keeps the person's notes on their own computer. It runs a server
-for programs on this computer only, at `http://127.0.0.1:51741`, and you reach it through its
-MCP tools (the server is called `neptunion`). Everything you do there happens in the person's own
-notes, and they see it: in their window your pointer moves to what you read and change, with
-your name on it and a sparkle that says you are an AI.
+Neptunion is one desktop app for **Notes, Meet, Voice, and Code** that runs entirely on this computer. It exposes a local MCP server at `http://127.0.0.1:51741/mcp` (server name `neptunion`). Nothing leaves through a Neptunion cloud server.
+
+Which tools you see updates dynamically based on:
+1. **Which Suite apps are enabled** (`notes`, `meet`, `voice`, `code`).
+2. **Which permissions this key/grant has:**
+   - **Apps:** all enabled apps, or a chosen subset.
+   - **Notes reach:** every space, selected spaces, one page subtree, or meeting transcripts only.
+   - **Access level:** `read`, `edit` (read & change), or `full` (also delete).
+   - **Opt-in privacy toggles (off by default):**
+     - `control` — open/switch windows/spaces/codebases, start/schedule/join/answer/leave calls & meetings, send chat, invite friends, RSVP, host rules, enable/disable Suite apps.
+     - `media` — mute/unmute mic, toggle camera or screen share, start/stop meeting/call recording or live dictation (always shown live in the app and subject to OS permissions).
+     - `dictations` — read recent Voice dictation history (text spoken into any app).
 
 ## Connecting
 
-If no Neptunion tools are available, the server is not connected yet. Tell the person, and give
-them the one line for this agent:
+If no Neptunion tools appear, the server is not connected yet. Share the right setup for the person's agent:
 
-- Claude Code: `claude mcp add --transport http -s user neptunion http://127.0.0.1:51741/mcp`,
-  then `/mcp` → neptunion → Authenticate.
-- Codex: `codex mcp add neptunion --url http://127.0.0.1:51741/mcp`, then
-  `codex mcp login neptunion`.
-- Anything else: the app's own guide, http://127.0.0.1:51741/ while Neptunion runs
+- **Antigravity:** `curl -fsSL https://raw.githubusercontent.com/SynomyCloud/neptunion-agent/main/install.sh | sh` (or `agy plugin install ./plugins/neptunion`), then paste a key from **Neptunion → Settings → API** (or authenticate via OAuth if supported) in **Customizations → Installed → Neptunion**.
+- **Claude Code:** `/plugin marketplace add SynomyCloud/neptunion-agent` then `/plugin install neptunion@neptunion`, or `claude mcp add --transport http -s user neptunion http://127.0.0.1:51741/mcp`, then `/mcp` → `neptunion` → Authenticate.
+- **Codex:** `codex mcp add neptunion --url http://127.0.0.1:51741/mcp`, then `codex mcp login neptunion`, and optionally `codex plugin marketplace add SynomyCloud/neptunion-agent`.
+- **Gemini CLI:** `gemini extensions install https://github.com/SynomyCloud/neptunion-agent`.
+- **Cursor / VS Code / OpenCode / others:** point MCP at `http://127.0.0.1:51741/mcp` (live API guide at `http://127.0.0.1:51741/` while Neptunion runs).
 
-Signing in opens the browser at a page Neptunion serves. The person chooses how far you reach
-(every space, the spaces they tick, one page and what is inside it, or meeting transcripts) and what you
-may do (read; read and change; also delete), and presses Allow. `about` says which.
+## Start here (every session)
 
-**Every space.** Most connections reach every space Neptunion has opened on this computer, and
-every tool then takes a `space` (its name, as `about` lists them). Without it, a tool works in
-the space that holds the page you name, or in the one open in Neptunion; `list_pages`,
-`search_pages` and `list_meetings` look in all of them. A connection to chosen spaces keeps to
-those, and one to a single space to it; the person can tick more in Settings → API.
-If a tool answers that a space would not open, its folder has moved or been deleted: ask the
-person.
+1. Call **`about`** first. It tells you which version of Neptunion is running, which Suite apps are enabled and open, what permissions your key has, and which spaces (if any) you reach.
+2. Call **`app_status`** (if available in your tool list) for live state across Notes, Meet, Voice, and Code (active call, recording, dictation, active space, active codebase).
+3. **Version awareness:** If a user asks for a tool that is not present in your active tool list (for example, they are on an older app build before Suite MCP remote control, have that Suite app disabled, or did not enable `control`/`media`/`dictations`), tell them clearly which step unlocks it instead of failing silently.
 
-## Find your way first
+## Remote Control & Suite
 
-1. `about` — who you are here, how far you reach (and which spaces), what you may do, what is
-   in the space and which kinds of page this computer can make. Call it once at the start.
-2. `search_pages` for words; `list_pages` for the tree (`kind` and `under` narrow it).
-3. `read_page` before you change a page.
+- `list_departments`: list `notes`, `meet`, `voice`, `code` with `enabled`, `open`, and `last_used`.
+- `open_department` (`control`): bring `notes`, `meet`, `voice`, `code`, `suite`, or `settings` (with optional `section`, e.g. `"api"`, `"appearance"`, `"network"`) to the front.
+- `set_departments` (`control` + `edit`): turn Suite apps on or off without deleting any data.
+- `list_spaces` / `open_space` (`control`): inspect opened spaces and switch Notes to one.
 
-Wherever a tool asks for a page you can give its id (a UUID), its path (`Clients/Acme`), or its
-title when no other page in reach has the same one.
+## Privacy & Confirmation Rules
 
-## Changing pages
+- **Always ask first** before: calling someone (`meet_call_friend`, `meet_call_space`), turning on a microphone/camera/screen share or starting recording/dictation, removing a participant, deleting meetings/audio/pages, or turning Suite apps on/off — unless the user explicitly asked for that exact action.
+- **Never** ask for or write a recovery key (`RK1-`). Neptunion refuses any change containing one.
+- **Live transparency:** in Notes your pointer appears with your name and an AI sparkle; calling, recording, camera, screen sharing, and dictation always show live indicators in Neptunion.
 
-- **Prefer `edit_page`.** Quote words that are in the page, exactly as `read_page` gave them,
-  and say what replaces them. Only the blocks those words are in are written again; the rest
-  of the page — columns, colours, cards the person made in the app — stays as it is. If the
-  words are there more than once, quote more around them, or set `replace_all`.
-- `update_page` with `markdown` replaces the whole page and drops what markdown cannot hold.
-  Use it for pages you made yourself. `append` adds to the end.
-- `create_page` makes a page, at the top or inside another (`parent_id`).
-- A subpage appears in its parent's text as a link to `synomy-page:<id>`. Leave those links
-  where they are; a subpage whose link you leave out keeps its card anyway.
-- Pictures: `add_picture` with a file on this computer or base64 bytes. It goes at the end and
-  answers the markdown line; move that line with `edit_page`.
-- Before you change anything, say what you are about to change. Do several small edits rather
-  than one rewrite: the person watches them happen.
+## Voice & Recent Meetings
 
-## Kinds of page
+- `list_meetings`: finds meetings with transcripts across **both Notes and Voice** spaces, oldest first (latest last). Supports:
+  - `which`: `"unsummarized"` (default) or `"all"`
+  - `limit`: return only the most recent N matching meetings
+  - `since`: ISO date filter (e.g. `"2026-12-01"`)
+  - `query`: filter by title or path words
+  - `department`: `"all"`, `"voice"`, or `"notes"`
+- `voice_search_recordings`: search across Voice and Notes recordings by title, notes, or speaker names.
+- `read_meeting`: numbered transcript turns (`[12] Ada (4:05): …`). Read every part (`from`) for long meetings.
+- `save_meeting_summary`: write `blurb`, `overview`, and `sections` (each item citing `turns: [...]`, `action: true` for to-dos) in the meeting's own language. Never invent owners or dates. Keep unnamed voices as `"Speaker 2"`. Never put summaries into `append`.
+- `voice_status`: recording state, dictation state, model readiness.
+- `voice_list_dictations` (`dictations` opt-in): recent completed dictation text.
+- `voice_start_recording` / `voice_stop_recording` / `voice_start_dictation` / `voice_stop_dictation` (`media` + `edit`): live mic/recording controls.
+- `voice_rename_recording` / `voice_set_recording_notes` / `voice_rename_speakers` (`edit`): organize recordings and re-run speaker separation (1–16 speakers).
+- `voice_delete_audio` (`full`): permanently remove audio while keeping transcripts and summaries.
 
-| `kind` | What it is | How to work with it |
-|---|---|---|
-| none | a page of text | `read_page`, `edit_page`, `append` |
-| `transcription` | a meeting: its recording, transcript, notes and summary | `read_meeting`, `save_meeting_summary` (below) |
-| `pdf` | a PDF | read only |
-| `database` | a table: its rows are the pages inside it, each with a value per column | `read_database`, `add_database_row`, `update_page` with `values`, `change_columns` |
-| `kept:latex/latex` | a LaTeX document | `list_files`, `read_file`, `write_file` (`main.tex` and the rest) |
-| `kept:latex/html` | an HTML page or site | `list_files`, `read_file`, `write_file` (`index.html`, CSS, JS) |
+## Meet & Live Calls
 
-### Meetings
+- `list_friends`: friends' names, ids (fingerprints), and online status (`online_only: true` optional).
+- `meet_status`: active/incoming call, participants, mic/camera/screen/recording flags.
+- `meet_list_meetings`: kept/scheduled rooms (with shareable links, schedule, invitees, host rules) and incoming invites.
+- `meet_get_calendar_link`: Google Calendar URL or `.ics` invite for a scheduled meeting.
+- With `control` + `edit`:
+  - `meet_start_meeting` (create or start by `id`, opens Meet, returns shareable link)
+  - `meet_schedule_meeting` (time, duration, invitees by name or id)
+  - `meet_invite_friends`, `meet_rsvp` (`yes`/`maybe`/`no`), `meet_join_meeting` (`code`, `link`, or `call`)
+  - `meet_call_friend`, `meet_call_space`, `meet_answer_call`, `meet_leave_call`
+  - `meet_send_chat`, `meet_raise_hand`, `meet_set_rules`, `meet_participant_action` (`allow`/`revoke`/`give_stage`, `full` for `remove`)
+- `meet_rename_meeting` (`edit`) / `meet_delete_meeting` (`full`).
+- With `media` + `edit`: `meet_set_mic`, `meet_set_camera`, `meet_set_screen_share`, `meet_set_recording` (audio or `video: true`).
 
-Neptunion writes a meeting out on the person's computer and leaves its summary to you. People let
-meetings pile up and then ask you once ("summarise my meetings"). Then:
+## Code & P2P Mesh
 
-1. `list_meetings` — every meeting with a transcript and no summary yet, oldest first, in every
-   space you reach (`which: "all"` lists those that have one too).
-2. For each, one after another: `read_meeting` gives its turns numbered, `[12] Ada (4:05): …`.
-   A long meeting comes in parts; the answer says which `from` to ask for next. Read all of it.
-3. `save_meeting_summary` writes the summary into the meeting, where Neptunion shows it first:
-   - `blurb`: one line on what the meeting was about.
-   - `sections`, in the meeting's own language: usually a short **Summary**, **Decisions**, and
-     **Action items** (each with `action: true`, saying who does what by when, as said). Add a
-     section only when the meeting had something for it, such as **Open questions**.
-   - Every item cites the turns it comes from with their numbers (`turns: [12, 14]`); they
-     become links to that moment of the recording. Only what was said: never invent an owner
-     or a date.
-   - Name people as the transcript does. A voice nobody named stays "Speaker 2": the person
-     names voices in the app, and the summary follows.
-4. Tell the person how many you summarised, and name any you skipped and why.
+- `code_list_codebases`: standalone and space-bound codebases.
+- `code_open_codebase` / `code_open_file` (`control`): open a codebase or file/line in Code.
+- `code_status`, `code_list_files`, `code_read_file`, `code_search`, `code_git_status`, `code_vcs_status`.
+- With `edit`: `code_edit_file`, `code_agent_presence`, `code_vcs_push`, `code_vcs_fetch`, `code_agent_lease`, `code_agent_handoff`.
 
-Saving again replaces a summary. Use `read_page` and `edit_page` for the person's own notes
-beside it; never put a summary into a meeting with `append`.
+## Notes, Databases, LaTeX & HTML
 
-### Databases
+Wherever a tool asks for a page, pass its UUID, path (`Clients/Acme`), or unique title.
 
-Values go in by column name, as a person would say them: text, a number, `true`/`false`, a
-choice's name (a select makes a choice it does not have; a status refuses one), a list of names
-for tags or people, a date as `"2026-10-12"` or `"2026-10-12T14:30"` (or `{"start","end"}`),
-and for a relation the ids or titles of the related rows. Created, edited, created by, formula
-and rollup columns are worked out by Neptunion and read only.
+- **Prefer `edit_page`**: quote exact text from `read_page` so layout, columns, colours, and cards stay intact. Use `update_page` with `markdown` only for pages you created or full rewrites. Keep `synomy-page:<id>` links intact.
+- **One shape per list item:** `- ` bullet, `1. ` number, `- [ ] ` / `- [x] ` to-do, or `-> ` toggle — never combine two (`- 2.`, `1. [ ]`, `-> [ ]` are refused). Never write HTML `<details>`.
+- **Subpages vs folder (`catalog`):** collections (one per client, meeting, idea) belong in a folder (`create_page` with `kind: "catalog"`). Ask before moving existing pages.
+- **Databases:** `read_database`, `add_database_row`, `update_page` with `values`, `change_columns` (`full` to remove columns).
+- **Kept projects (`kept:latex/latex`, `kept:latex/html`, `kept:sheets/sheet`, `kept:canvas/canvas`):** `list_files`, `read_file`, `write_file`, `delete_file` (`full`). Call `show_page` after editing LaTeX so the app compiles live.
+- **PDFs & export:** `read_pdf` (`as: "text"` or `"file"` up to 8 MB), `export_page` (`markdown` or `html`).
+- **Safety nets:** `delete_page` moves to 30-day trash (`list_trash`, `restore_from_trash`); history via `page_history`, `read_version`, `restore_version`; `recent_changes` follows events.
 
-`change_columns` adds columns (`{"op":"add","name":"Due","type":"date"}`; types text, number,
-select, tags, status, date, person, checkbox, url, email, phone, created, edited, creator),
-renames them, adds choices (`{"op":"options","column":"Stage","add":["Blocked"]}`), and — with
-a key that may delete — removes them. Relation, rollup and formula columns are set up in the app.
+## Without MCP (REST)
 
-### LaTeX and HTML pages
-
-Make one with `create_page` and `kind` (`"kept:latex/latex"` or `"kept:latex/html"`) and,
-if you like, a `template` (`about` lists them: article, report, beamer, blank; page, site,
-slides, blank). Its text is only a sentence saying what it is; what it holds is its files.
-`list_files` shows them, `read_file` reads one, `write_file` writes a whole file (made if it is
-not there; folders with `/`). Neptunion compiles a LaTeX page while the person has it open, so
-after writing, `show_page` it and ask them to look. Files and folders starting with a dot are
-the extension's own and cannot be reached.
-
-## Safety nets
-
-- `delete_page` sends a page to the space's trash for thirty days: `list_trash`,
-  `restore_from_trash` (it comes back with a new id).
-- Every page keeps its history: `page_history`, `read_version`, `restore_version`.
-- `recent_changes` with `after` follows what happens, including what the person does.
-- If a tool says the key may not do something, say so; the person can connect again with more
-  access in Neptunion's Settings → API.
-
-## Without MCP
-
-A script can use the same API over plain HTTP with a key from Settings → API
-(`Authorization: Bearer synomy_…`). The full guide, with every route, is served by the app at
-http://127.0.0.1:51741/ while it runs.
-
-```
-curl http://127.0.0.1:51741/v1/search?q=budget -H "Authorization: Bearer $NEPTUNION_KEY"
-curl -X PATCH http://127.0.0.1:51741/v1/pages/<id> -H "Authorization: Bearer $NEPTUNION_KEY" \
-  -H "Content-Type: application/json" -d '{"edits":[{"old":"Monday","new":"Tuesday"}]}'
-```
+Use `Authorization: Bearer neptunion_…` against `http://127.0.0.1:51741` (guide at `/`):
+- `GET /v1/status`, `GET /v1/departments`, `GET /v1/friends`, `GET /v1/spaces`
+- `GET /v1/voice/status`, `GET /v1/voice/dictations`
+- `GET /v1/meet/status`, `GET /v1/meet/meetings`
+- `GET /v1/pages`, `POST /v1/pages`, `PATCH /v1/pages/{id}`, `GET /v1/search?q=…`, `GET /v1/events`

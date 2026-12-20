@@ -1,19 +1,23 @@
 {
   "name": "neptunion",
   "displayName": "Neptunion",
-  "version": "1.1.0",
-  "description": "Your Neptunion notes, for your agent: read, search and write pages, fill databases, write LaTeX and HTML pages, and summarise meetings — in the Neptunion app on this computer. You allow it once, in the browser.",
+  "version": "2.0.0",
+  "description": "Connect your AI agent to the unified Neptunion app (Notes, Meet, Voice, and Code): notes, databases, LaTeX, recent Voice meetings, Meet calls, Code repos, and opt-in remote control — all locally on this computer.",
   "author": {
     "name": "Neptunion"
   },
-  "homepage": "https://synomy-cloud.web.app/neptunion",
+  "homepage": "https://neptunion.net/neptunion/agents",
   "repository": "https://github.com/SynomyCloud/neptunion-agent",
   "keywords": [
-    "notes",
     "neptunion",
+    "notes",
+    "meet",
+    "voice",
+    "code",
     "mcp",
-    "latex",
     "meetings",
+    "calls",
+    "latex",
     "local-first"
   ]
 }

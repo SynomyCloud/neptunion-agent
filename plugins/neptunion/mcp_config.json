@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "neptunion": {
+      "url": "http://127.0.0.1:51741/mcp",
+      "headers": {
+        "Authorization": "Bearer ${NEPTUNION_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "NEPTUNION_API_KEY",
+          "title": "Neptunion API Key",
+          "description": "Create a key in Neptunion → Settings → API (starts with neptunion_).",
+          "link": "http://127.0.0.1:51741/"
+        }
+      ]
+    }
+  }
+}

@@ -1,62 +1,62 @@
 # Neptunion for your agent
 
-Your Neptunion notes, for the AI agent you already use: it can read, search and write your pages,
-fill your databases, write LaTeX and HTML pages, and summarise your meetings, in the
-Neptunion app on your own computer. Nothing goes to a server: the agent talks to the app at
-`http://127.0.0.1:51741`, and only while it runs.
+Connect the AI agent you already use directly to the unified **Neptunion** app (**Notes**, **Meet**, **Voice**, and **Code**) running on your computer. Nothing goes through a cloud server: your agent talks to `http://127.0.0.1:51741/mcp` only while Neptunion runs.
 
-The first time the agent uses Neptunion, your browser opens at a page the app serves. You choose
-how far it reaches (every space, the spaces you tick, one page and what is inside it, or meeting
-transcripts) and what it may do (read; read and change; also delete), and press Allow. You can take it back
-in Neptunion's **Settings → API** at any time. While it works, you see it: its pointer moves in
-your window to what it reads and changes, with its name and a sparkle that says it is an AI.
+## Dynamic tools & privacy
 
-**Meetings.** Neptunion writes a meeting out and leaves its summary to your agent. Let them pile
-up, then ask once: "summarise my meetings" (in Claude Code, `/neptunion:summarize-meetings`). It
-finds every meeting without a summary, in every space, and writes one into each.
+MCP tools automatically match the apps you enable in **Neptunion Suite** (Notes, Meet, Voice, or Code) — including Meet-only, Voice-only, or Code-only setups with no Notes space required.
 
-The step-by-step guide for every agent is the app's own page: **http://127.0.0.1:51741/** while
-Neptunion runs, or Settings → API → Steps for every agent.
+On first sign-in (or in **Settings → API**), you choose:
+- **Which apps** the agent may use (`notes`, `meet`, `voice`, `code`).
+- **Notes reach** (every space, ticked spaces, one page tree, or meeting transcripts only).
+- **Access level** (`read`, `edit`, or `full`).
+- **Opt-in privacy switches (all off by default):**
+  - **Control apps & calls** — open/focus windows, switch spaces or codebases, start/schedule/join/answer/leave calls & meetings, invite friends, send chat, change Suite apps.
+  - **Microphone, camera & recording** — mute mic, toggle camera or screen share, start/stop meeting recording or dictation (always shown live).
+  - **Read dictation history** — read recent Voice dictations spoken into any app.
 
-## The quickest way
+Revoke any agent immediately in **Settings → API**.
+
+## Quick install
+
+**Antigravity**
+```sh
+curl -fsSL https://raw.githubusercontent.com/SynomyCloud/neptunion-agent/main/install.sh | sh
+```
+Or `agy plugin install ./plugins/neptunion`.
 
 **Claude Code**
-
 ```
 /plugin marketplace add SynomyCloud/neptunion-agent
 /plugin install neptunion@neptunion
 ```
-
-or, without the skill: `claude mcp add --transport http -s user neptunion http://127.0.0.1:51741/mcp`.
-Then `/mcp` → neptunion → Authenticate.
+Or MCP alone: `claude mcp add --transport http -s user neptunion http://127.0.0.1:51741/mcp` → `/mcp` → `neptunion` → Authenticate.
 
 **Codex**
-
-```
+```sh
 codex mcp add neptunion --url http://127.0.0.1:51741/mcp
 codex mcp login neptunion
+codex plugin marketplace add SynomyCloud/neptunion-agent
 ```
 
-and, for the skill, `codex plugin marketplace add SynomyCloud/neptunion-agent`.
-
-**Everything on this computer at once** (Claude Code, Codex, and the skill for the agents that
-read `~/.agents/skills`):
-
-```
-curl -fsSL https://raw.githubusercontent.com/SynomyCloud/neptunion-agent/main/install.sh | sh
+**Gemini CLI**
+```sh
+gemini extensions install https://github.com/SynomyCloud/neptunion-agent
 ```
 
-## What is here
+**Cursor, VS Code, OpenCode & others**
+Run `install.sh` to install the shared skills into `~/.agents/skills/`, and add `http://127.0.0.1:51741/mcp` as an HTTP MCP server (see `https://neptunion.net/neptunion/agents` or `http://127.0.0.1:51741/` while Neptunion runs).
 
-| Path | What it is |
+## What is in this repo
+
+| Path | Purpose |
 |---|---|
-| `plugins/neptunion/` | The plugin: the server (`.mcp.json`) and the skill, for Claude Code (`.claude-plugin/`) and Codex (`.codex-plugin/`) |
-| `plugins/neptunion/commands/summarize-meetings.md` | Claude Code's `/neptunion:summarize-meetings` |
-| `plugins/neptunion/skills/neptunion/SKILL.md` | The skill: how Neptunion's pages work and how to change them well. An [Agent Skills](https://agentskills.io) folder: copy it to `~/.agents/skills/` for Codex, Cursor, VS Code, OpenCode and Antigravity |
-| `.claude-plugin/marketplace.json` | This repository as a Claude Code marketplace |
-| `.agents/plugins/marketplace.json` | This repository as a Codex marketplace |
-| `gemini-extension.json` | A Gemini CLI extension: `gemini extensions install https://github.com/SynomyCloud/neptunion-agent` |
-| `install.sh` | Adds the server to the agents it finds and puts the skill in place |
-
-If you chose another port in Neptunion's settings, set `NEPTUNION_PORT` before starting your agent
-(the plugin's server address reads it) or before running `install.sh`.
+| `plugins/neptunion/` | Unified plugin (`plugin.json`, `mcp_config.json`, `.mcp.json`, `.claude-plugin/`, `.codex-plugin/`, `assets/logo.svg`) |
+| `plugins/neptunion/skills/neptunion/SKILL.md` | Full Notes, Meet, Voice, Code, Suite & privacy skill |
+| `plugins/neptunion/skills/summarize-meetings/SKILL.md` | Summarise recent Voice & Notes meetings with turn citations |
+| `plugins/neptunion/skills/meet-and-control/SKILL.md` | Start/schedule meetings, call friends, and remotely open apps |
+| `plugins/neptunion/commands/` | Claude Code slash commands (`summarize-meetings`, `start-meeting`) |
+| `.claude-plugin/marketplace.json` | Claude Code marketplace |
+| `.agents/plugins/marketplace.json` | Codex marketplace |
+| `gemini-extension.json` | Gemini CLI extension |
+| `install.sh` | One-line installer (respects `NEPTUNION_PORT`) |

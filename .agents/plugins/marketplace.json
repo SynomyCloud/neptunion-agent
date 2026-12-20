@@ -5,7 +5,7 @@
     {
       "name": "neptunion",
       "source": { "source": "local", "path": "./plugins/neptunion" },
-      "description": "Read, search and write your Neptunion notes, databases, LaTeX and HTML pages, and summarise your meetings.",
+      "description": "Connect to the unified Neptunion app (Notes, Meet, Voice, and Code) with dynamic Suite tools, recent Voice meetings, Meet calls, Code mesh, and opt-in remote control.",
       "category": "productivity",
       "policy": { "installation": "AVAILABLE", "authentication": "ON_USE" }
     }
