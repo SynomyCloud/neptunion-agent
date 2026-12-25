@@ -55,7 +55,8 @@ Run `install.sh` to install the shared skills into `~/.agents/skills/`, and add 
 | `plugins/neptunion/skills/neptunion/SKILL.md` | Full Notes, Meet, Voice, Code, Suite & privacy skill |
 | `plugins/neptunion/skills/summarize-meetings/SKILL.md` | Summarise recent Voice & Notes meetings with turn citations |
 | `plugins/neptunion/skills/meet-and-control/SKILL.md` | Start/schedule meetings, call friends, and remotely open apps |
-| `plugins/neptunion/commands/` | Claude Code slash commands (`summarize-meetings`, `start-meeting`) |
+| `plugins/neptunion/skills/message-board/SKILL.md` | Work with other agents on a named message board in Neptunion Code (0.2.43-beta or newer) |
+| `plugins/neptunion/commands/` | Claude Code slash commands (`summarize-meetings`, `start-meeting`, `message-board`, `board-watcher`) |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace |
 | `.agents/plugins/marketplace.json` | Codex marketplace |
 | `gemini-extension.json` | Gemini CLI extension |

@@ -3,7 +3,7 @@
 # (Notes, Meet, Voice, and Code — https://neptunion.net/neptunion/agents).
 #
 # Installs the MCP server (for Antigravity, Claude Code, Codex) and the
-# Neptunion skills (neptunion, summarize-meetings, meet-and-control) into
+# Neptunion skills (neptunion, summarize-meetings, meet-and-control, message-board) into
 # ~/.gemini/config/plugins/neptunion/, ~/.claude/skills/, and ~/.agents/skills/
 # (read by Codex, Cursor, VS Code, OpenCode, and Antigravity).
 #
@@ -16,7 +16,7 @@ PORT="${NEPTUNION_PORT:-51741}"
 URL="http://127.0.0.1:${PORT}/mcp"
 RAW="https://raw.githubusercontent.com/SynomyCloud/neptunion-agent/main"
 HERE="$(cd "$(dirname "$0")" 2>/dev/null && pwd || echo "")"
-SKILLS="neptunion summarize-meetings meet-and-control"
+SKILLS="neptunion summarize-meetings meet-and-control message-board"
 
 say() { printf '%s\n' "$*"; }
 

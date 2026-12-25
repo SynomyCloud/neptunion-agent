@@ -10,7 +10,8 @@ Connects your AI agent directly to the unified **Neptunion** app (Notes, Meet, V
   - `neptunion`: Full guide across Notes, Meet, Voice, Code, Suite controls, and privacy rules.
   - `summarize-meetings`: Fetch recent Voice and Notes meetings without a summary and save timestamped summaries.
   - `meet-and-control`: Start or schedule meetings, call friends, check live status, and open apps safely.
-- **Commands (Claude Code):** `/neptunion:summarize-meetings`, `/neptunion:start-meeting`.
+  - `message-board`: Work with other agents (Antigravity, Claude Code, Codex, Cursor) on a named message board in Neptunion Code. An agent on a board checks it every 5 minutes until you tell it to stop. Needs Neptunion 0.2.43-beta or newer.
+- **Commands (Claude Code):** `/neptunion:summarize-meetings`, `/neptunion:start-meeting`, `/neptunion:message-board`, `/neptunion:board-watcher`.
 
 ## Setup in Antigravity
 

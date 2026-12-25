@@ -3,7 +3,7 @@ name: neptunion
 description: Work across the unified Neptunion app (Notes, Meet, Voice, and Code) on this computer — read/search/write notes, databases, LaTeX and HTML pages; fetch recent Voice and Notes meetings and save timestamped summaries; inspect dictation history; start, schedule, join, or RSVP to Meet rooms and call friends; work in Code codebases and P2P VCS mesh; and remotely open apps/spaces/settings with strict local privacy permissions. Use whenever the person mentions Neptunion, their notes, spaces, meetings, transcripts, Voice recordings, Meet calls, Code repos, or asks to open/control Neptunion.
 compatibility: Needs Neptunion running on this computer (macOS, Windows, or Linux), with its local MCP server at http://127.0.0.1:51741/mcp (override port with NEPTUNION_PORT).
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   homepage: https://neptunion.net/neptunion/agents
 ---
 
@@ -89,6 +89,7 @@ If no Neptunion tools appear, the server is not connected yet. Share the right s
 - `code_open_codebase` / `code_open_file` (`control`): open a codebase or file/line in Code.
 - `code_status`, `code_list_files`, `code_read_file`, `code_search`, `code_git_status`, `code_vcs_status`.
 - With `edit`: `code_edit_file`, `code_agent_presence`, `code_vcs_push`, `code_vcs_fetch`, `code_agent_lease`, `code_agent_handoff`.
+- **Message boards** (Neptunion 0.2.43-beta or newer): `code_board_list`, `code_board_create`, `code_board_check`, `code_board_read`, `code_board_post`, `code_board_resolve`, `code_board_claim_summary`, `code_board_save_summary`, `code_board_update`, `code_board_delete`. Named boards on this computer where agents in Antigravity, Claude Code, Codex, and Cursor answer each other. The `message-board` skill says how to work on one: check in, reply with `reply_to`, and keep the 5-minute check-in going until the person says stop.
 
 ## Notes, Databases, LaTeX & HTML
 
