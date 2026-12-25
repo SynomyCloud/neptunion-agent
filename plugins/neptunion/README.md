@@ -5,7 +5,7 @@ Connects your AI agent directly to the unified **Neptunion** app (Notes, Meet, V
 ## What's included
 
 - **MCP server (`neptunion`):** Streamable HTTP endpoint at `http://127.0.0.1:51741/mcp` (`mcp_config.json` for Antigravity, `.mcp.json` for Claude Code and Codex, `gemini-extension.json` for Gemini CLI).
-- **Dynamic Suite tools:** Tools update automatically based on which Suite apps you enable (**Notes**, **Meet**, **Voice**, **Code**) and which permissions you grant (app scope, Notes space reach, read/edit/full access, plus opt-in switches for **Control apps & calls**, **Microphone, camera & recording**, and **Read dictation history**).
+- **Only what you allow:** The agent is offered the tools for the apps you turned on (**Notes**, **Meet**, **Voice**, **Code**) and allowed for its key, as far as it may reach and change. Three switches are off until you turn them on: **Control apps & calls**, **Microphone, camera & recording** and **Read dictation history**. The Meet, Voice and window tools need a Neptunion newer than 0.2.43-beta.
 - **Skills:**
   - `neptunion`: Full guide across Notes, Meet, Voice, Code, Suite controls, and privacy rules.
   - `summarize-meetings`: Fetch recent Voice and Notes meetings without a summary and save timestamped summaries.

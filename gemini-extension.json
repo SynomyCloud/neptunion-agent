@@ -1,6 +1,6 @@
 {
   "name": "neptunion",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Connect Gemini to the unified Neptunion app (Notes, Meet, Voice, and Code) on this computer: notes, databases, LaTeX, recent Voice meetings, Meet calls, Code repos and message boards, and opt-in remote control.",
   "mcpServers": {
     "neptunion": {

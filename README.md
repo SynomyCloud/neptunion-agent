@@ -4,15 +4,15 @@ Connect the AI agent you already use directly to the unified **Neptunion** app (
 
 ## Dynamic tools & privacy
 
-MCP tools automatically match the apps you enable in **Neptunion Suite** (Notes, Meet, Voice, or Code) — including Meet-only, Voice-only, or Code-only setups with no Notes space required.
+Your agent is offered only the tools for the apps you turned on in Neptunion and allowed for it. The Meet, Voice and window tools need a Neptunion newer than 0.2.43-beta.
 
 On first sign-in (or in **Settings → API**), you choose:
-- **Which apps** the agent may use (`notes`, `meet`, `voice`, `code`).
+- **Which apps** the agent may use. Notes and Code are ticked to begin with, Meet and Voice are not.
 - **Notes reach** (every space, ticked spaces, one page tree, or meeting transcripts only).
 - **Access level** (`read`, `edit`, or `full`).
 - **Opt-in privacy switches (all off by default):**
-  - **Control apps & calls** — open/focus windows, switch spaces or codebases, start/schedule/join/answer/leave calls & meetings, invite friends, send chat, change Suite apps.
-  - **Microphone, camera & recording** — mute mic, toggle camera or screen share, start/stop meeting recording or dictation (always shown live).
+  - **Control apps & calls** — open windows, spaces and codebases, start, plan, join, answer and leave calls and meetings, invite friends, write in the chat, turn apps on and off.
+  - **Microphone, camera & recording** — turn the microphone and camera on, share the screen, record, dictate. You always see it in the app. Without it, a call the agent starts or answers begins with your microphone off.
   - **Read dictation history** — read recent Voice dictations spoken into any app.
 
 Revoke any agent immediately in **Settings → API**.
